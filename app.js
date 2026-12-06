@@ -25,6 +25,12 @@
   var fim = new Date(F.fim);
   var prazoMeioDia = new Date(F.prazoConfirmacao + 'T12:00:00-03:00');
 
+  // Depois do último dia do prazo (em São Paulo) o site não aceita resposta nova nem edição:
+  // somem os botões de confirmar e editar e ficam os de WhatsApp. A planilha continua aberta para o Felipe e a Teresa.
+  function encerrado() {
+    return diasEntre(diaEmSP(new Date()), F.prazoConfirmacao) < 0;
+  }
+
   function preencherDatas() {
     var hoje = diaEmSP(new Date());
     var faltam = diasEntre(hoje, diaEmSP(inicio));
@@ -35,9 +41,8 @@
     else el.hidden = true;
 
     var prazoTexto = formatar(prazoMeioDia, { weekday: 'long', day: 'numeric', month: 'long' });
-    var prazoPassou = diasEntre(hoje, F.prazoConfirmacao) < 0;
-    $('prazo').innerHTML = prazoPassou
-      ? 'O prazo para confirmar já passou, mas ainda dá para responder.'
+    $('prazo').innerHTML = encerrado()
+      ? 'As confirmações foram encerradas em <strong>' + formatar(prazoMeioDia, { day: 'numeric', month: 'long' }) + '</strong>.'
       : 'Confirme sua presença até <strong>' + prazoTexto + '</strong>.';
 
     var dia = formatar(inicio, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -258,6 +263,8 @@
   /* ---------- Tela principal ---------- */
 
   function atualizarStatus() {
+    var fechado = encerrado();
+    document.documentElement.classList.toggle('encerrado', fechado);
     var salvo = lerSalvo();
     $('status-aberto').hidden = !!salvo;
     $('status-respondido').hidden = !salvo;
@@ -268,7 +275,7 @@
       $('respondido-data').textContent = salvo.em
         ? 'Enviada deste celular em ' + formatar(new Date(salvo.em), { day: 'numeric', month: 'long' }) + '.'
         : '';
-      $('respondido-pendente').textContent = textoPendentes(salvo.respostas, true);
+      $('respondido-pendente').textContent = fechado ? '' : textoPendentes(salvo.respostas, true);
       barraBotao.textContent = 'Editar resposta';
       barraBotao.dataset.acao = 'editar';
     } else {
@@ -552,6 +559,10 @@
     ev.preventDefault();
     if (!grupoAtual) return;
     var botao = ev.currentTarget.querySelector('button[type="submit"]');
+    if (encerrado()) {   // a tela ficou aberta e o prazo virou
+      erro('erro-envio', 'As confirmações foram encerradas. Para confirmar ou mudar a resposta, fale com ' + F.contato + ' pelo botão “Dúvidas?”.');
+      return;
+    }
     // Confirmação parcial: vai só quem foi marcado; quem ficou em branco responde depois.
     // Quem já tinha resposta e não foi mexido não é reenviado: assim este celular não desfaz
     // o que outra pessoa da família mudou em outro celular depois que esta tela abriu.
@@ -691,6 +702,8 @@
     if (!alvo) return;
     var acao = alvo.dataset.acao;
     if ((acao === 'confirmar' || acao === 'editar') && abrindo) return;
+    // Página aberta desde antes do prazo: ao tocar, passa a mostrar o aviso de encerrado
+    if ((acao === 'confirmar' || acao === 'editar') && encerrado()) { preencherDatas(); atualizarStatus(); return; }
     if (acao === 'confirmar') comecar('');
     else if (acao === 'editar') editar(alvo);
     else if (acao === 'voltar') voltar();

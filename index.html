@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:ital,wght@0,400;0,700;0,800;1,600&display=swap" rel="stylesheet">
   <!-- ?v=: mude a cada publicação que altere estes arquivos, senão o celular mistura página nova com estilo velho -->
-  <link rel="stylesheet" href="estilo.css?v=20261118c">
+  <link rel="stylesheet" href="estilo.css?v=20261206">
 </head>
 <body>
 
@@ -43,6 +43,11 @@
     <p class="status-prazo" id="prazo"></p>
     <button type="button" class="botao" data-acao="confirmar" id="botao-principal">Confirmar presença</button>
     <a class="duvidas-link" href="#duvidas" data-duvidas>Dúvidas? Fale com a gente</a>
+    <!-- Só aparece depois do prazo (html.encerrado) -->
+    <div class="encerrado-aviso">
+      <p>Para confirmar presença, fale com a gente pelo WhatsApp:</p>
+      <div class="contatos" data-contatos></div>
+    </div>
   </section>
 
   <!-- Depois de responder -->
@@ -55,6 +60,11 @@
     <button type="button" class="botao" data-acao="editar" id="botao-editar">Editar resposta</button>
     <button type="button" class="botao-texto" data-acao="confirmar">Responder por outra família</button>
     <a class="duvidas-link" href="#duvidas" data-duvidas>Dúvidas? Fale com a gente</a>
+    <!-- Só aparece depois do prazo (html.encerrado) -->
+    <div class="encerrado-aviso">
+      <p><strong>As confirmações foram encerradas.</strong> Para mudar a resposta, fale com a gente pelo WhatsApp:</p>
+      <div class="contatos" data-contatos></div>
+    </div>
   </section>
 
   <section class="relogio" aria-label="Contagem regressiva">
@@ -243,7 +253,7 @@
   </div>
 </div>
 
-<script src="config.js?v=20261118c"></script>
-<script src="app.js?v=20261118c"></script>
+<script src="config.js?v=20261206"></script>
+<script src="app.js?v=20261206"></script>
 </body>
 </html>

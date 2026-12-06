@@ -172,6 +172,15 @@ h1, h2, p, ul { margin: 0; }
 .respondido-data { font-size: 0.95rem; color: var(--ameixa-suave); text-align: center; }
 .respondido-pendente { font-size: 1.05rem; font-weight: 700; text-align: center; }
 .respondido-pendente:empty { display: none; }
+
+/* Depois do prazo: somem confirmar, editar e a barra; aparecem o aviso e os botões de WhatsApp */
+.encerrado-aviso { display: none; flex-direction: column; gap: 12px; }
+.encerrado-aviso p { font-size: 1.15rem; font-weight: 700; text-align: center; }
+html.encerrado .encerrado-aviso { display: flex; }
+html.encerrado .status [data-acao="confirmar"],
+html.encerrado .status [data-acao="editar"],
+html.encerrado .status .duvidas-link,
+html.encerrado .barra { display: none; }
 .respondido .botao-texto { align-self: center; }
 
 .lista-respostas {
